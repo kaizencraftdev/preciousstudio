@@ -94,15 +94,14 @@ Replace each with a value read from `site.ts`, not with the new name typed again
 
 ## 5. Pictures
 
-In `public/images/` (13 Oct 2026): `artist.jpg`, `social-card.png` and seven treatment pictures named
+In `public/images/` (13 Oct 2026): `artist.jpg`, `social-card.png` and eleven treatment pictures named
 `<slug>-2.jpg`.
 
 - [x] `hero.jpg`, `studio.jpg` — removed on 12 Oct 2026 with every generated treatment picture
       (`docs/specs/P10-no-spa.md`). `artist.jpg` is Roshni's own.
 - [ ] `artist.jpg` — reshoot or edit as `PORTRAIT-BRIEF.md` describes.
-- [ ] Eleven treatment pictures, one per slug but PPET, 1024×1024, generated to the clinical brief
-      (`docs/specs/P11-clinical-pictures.md`). Seven are in (13 Oct 2026); lip blush, skin whitening, aura
-      whitening and vitiligo are still to generate.
+- [x] Eleven treatment pictures, one per slug but PPET, 1024×1024, generated to the clinical brief
+      (`docs/specs/P11-clinical-pictures.md`, 13 Oct 2026). PPET waits until it is known what the treatment is.
 - [ ] `public/favicon.ico`, `public/favicon.svg`
 - [ ] `IMAGE-BRIEF.md`, `PORTRAIT-BRIEF.md` — written for the source's pictures; re-brief.
 

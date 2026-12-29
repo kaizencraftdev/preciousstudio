@@ -7,6 +7,7 @@ duration: "Confirmed at consultation"
 sessions: "Confirmed at consultation"
 downtime: "Confirmed at consultation"
 results: "Confirmed at consultation"
+image: "/images/vitiligo-2.jpg"
 description: "Consultation-led. What it involves, and whether it suits you, is confirmed in person before anything is booked."
 ---
 
