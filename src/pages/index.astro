@@ -1,7 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import TreatmentCard from '../components/TreatmentCard.astro';
 import PriceList from '../components/PriceList.astro';
 import TreatmentArt from '../components/TreatmentArt.astro';
 import { getCollection } from 'astro:content';
@@ -10,50 +8,44 @@ import { site } from '../data/site';
 import { BOOK_LABEL, messageLink } from '../lib/contact';
 
 /**
- * The homepage answers a first-time visitor's three questions in the order she asks them — what do you do
- * and what does it cost, is it safe, who are you — and puts the one action the site exists for, a first
- * message, on the first screen (docs/specs/P9-first-customer.md). The camera flight that used to open this
- * page now has its own page, /studio.
+ * The homepage: Roshni greets the visitor and speaks as "I" (docs/specs/P12-purple-redesign.md §4), then what a
+ * visit is like, her signature treatments, every price, and why it is safe. The one action the site exists
+ * for, a first message, is on the first screen and at the end (docs/specs/P9-first-customer.md). Treatment and
+ * safety pages stay "we".
  */
-const allTreatments = await getCollection('treatments');
+const artist = (await getCollection('team'))[0];
+if (!artist) throw new Error('No entries in src/content/team — the homepage greeting needs the founder.');
+const firstName = artist.data.name.split(' ')[0];
 
 const familyRank = new Map(categories.map((c, i) => [c.id, i]));
-const featuredTreatments = allTreatments
+const featuredTreatments = (await getCollection('treatments'))
   .filter(t => t.data.featured)
   .sort((a, b) =>
     (familyRank.get(a.data.category)! - familyRank.get(b.data.category)!) ||
     (a.data.order - b.data.order));
 
-// Three prices on the first screen, taken from the featured treatments so they are never typed here.
-const heroPrices = featuredTreatments.slice(0, 3).map(t => ({
-  title: t.data.title.replace(/\s*\(.*\)$/, ''),
-  price: t.data.price,
-  href: `/treatments/${t.id}`,
-}));
-
 const message = messageLink();
 
-// What a nervous first-timer needs to hear before she messages. Each line is something the site already
-// commits to elsewhere; the Hindi is the same promise in the language most clients speak first
-// (docs/04-FOR-ROSHNI.md asks her to check the wording).
-const trust = [
-  { en: 'The first consultation is free', hi: 'पहली सलाह मुफ़्त है' },
-  { en: 'Every price is on the site, before you book', hi: 'कीमत पहले बताई जाती है' },
-  { en: 'A new needle, blade and tip for every client', hi: 'हर बार नई सुई' },
-  { en: 'Laser only after a patch test', hi: 'लेज़र से पहले पैच टेस्ट' },
+// What a nervous first-timer needs to know before she messages. Each line is something the site already
+// commits to elsewhere.
+const promises = [
+  'The first consultation is free',
+  'Every price is on the site, before you book',
+  'A new needle, blade and tip for every client',
+  'Laser only after a patch test',
 ];
 
 const steps = [
-  { title: 'Message us', body: 'Say what you are thinking about. We reply within 24 hours with an honest answer and a time.' },
-  { title: 'A free 20-minute consultation', body: 'We look at your skin, talk through what suits you and what does not, and confirm the price. No obligation.' },
+  { title: 'Message me', body: 'Say what you are thinking about. I reply within 24 hours with an honest answer and a time.' },
+  { title: 'A free 20-minute consultation', body: 'I look at your skin, talk through what suits you and what does not, and confirm the price.' },
   { title: 'The treatment', body: 'For laser, a patch test first. Everything that touches you is opened in front of you.' },
   { title: 'Aftercare, written down', body: 'You leave with instructions for the days that matter, and a line to the studio if anything worries you.' },
 ];
 
 const standards = [
-  { title: '100% disposable tools', body: 'Needles, blades and laser tips are opened in front of you and dropped into sharps when we are done. Nothing is ever reused.' },
+  { title: 'Disposable tools', body: 'Needles, blades and laser tips are opened in front of you and dropped into sharps when we are done. Nothing is reused.' },
   { title: 'Screening before selling', body: 'Patch tests before laser, and written dermatology clearance before any mole is touched. If a treatment is wrong for your skin or medication, we decline the booking.' },
-  { title: 'Evidence over speed', body: 'Pigmentation goes topicals first, peels second, devices third — the order the literature supports, even when you came in asking for laser.' },
+  { title: 'Evidence over speed', body: 'Pigmentation goes topicals first, peels second, devices third, even when you came in asking for laser.' },
 ];
 ---
 
@@ -64,130 +56,98 @@ const standards = [
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-text">
-        <span class="eyebrow">{site.address.line2}</span>
-        <h1>Brows, lips, skin and laser — done carefully, in {site.city}.</h1>
+        <p class="hero-hello">Hello, I’m {firstName}.</p>
+        <h1><span>Every consultation,</span> <span>every treatment,</span> <span>every <i>follow-up:</i> it’s me.</span></h1>
         <p class="hero-lede">
-          Permanent makeup, skin treatments and laser hair removal by one artist, with every price
-          on the site and a free consultation before anything is booked.
+          I do brows, lips, skin and laser in {site.address.line2}. The person who maps your brows is the
+          person who holds the needle, and the person you message afterwards.
         </p>
-        <div class="hero-actions">
+        <div class="actions">
           <a href="/contact" class="btn-primary">{BOOK_LABEL}</a>
           {message.external && <a href={message.href} class="btn-secondary" target="_blank" rel="noopener">{message.label}</a>}
         </div>
-        <ul class="hero-prices" aria-label="Three of our prices">
-          {heroPrices.map(p => (
-            <li><a href={p.href}><span>{p.title}</span> <strong>{p.price}</strong></a></li>
-          ))}
-          <li><a href="/prices" class="hero-prices__all">All prices →</a></li>
-        </ul>
       </div>
-      {/* No photograph here until there is a real one of the studio (docs/specs/P10-no-spa.md). The brow-stroke
-          motif is the same drawn art the treatment cards use, tinted from the permanent-makeup family colour. */}
-      <div class="hero-image" data-cat="pmu">
-        <TreatmentArt category="pmu" />
-      </div>
+      {artist.data.image && (
+        <img class="hero-image" src={artist.data.image} width="1024" height="1024" fetchpriority="high"
+             alt={`${artist.data.name}, founder of ${site.legalName}`} />
+      )}
     </div>
   </section>
 
-  <section class="trust" aria-label="What you can count on">
-    <div class="container">
-      <ul class="trust-list">
-        {trust.map(item => (
+  <section class="promises" aria-label="What you can count on">
+    <ul class="container">
+      {promises.map(line => <li>{line}</li>)}
+    </ul>
+  </section>
+
+  <section class="visit">
+    <div class="container visit-grid">
+      <div>
+        <h2>What happens when you come to me</h2>
+        <p class="visit-lede">
+          If your skin, medication or expectations make something a bad idea, I would rather say so and
+          lose the appointment.
+        </p>
+      </div>
+      <ol class="steps">
+        {steps.map(step => (
           <li>
-            <span class="trust-mark" aria-hidden="true">✓</span>
-            <span class="trust-en">{item.en}</span>
-            <span class="trust-hi" lang="hi">{item.hi}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="signature">
+    <div class="container"><h2>My signature treatments</h2></div>
+    <ul class="strip">
+      {featuredTreatments.map(t => (
+        <li>
+          <a href={`/treatments/${t.id}`} data-cat={t.data.category}>
+            <div class="strip-picture">
+              {t.data.image
+                ? <img src={t.data.image} alt="" width="1024" height="1024" loading="lazy" decoding="async" />
+                : <TreatmentArt category={t.data.category} />}
+            </div>
+            <h3>{t.data.title.replace(/\s*\(.*\)$/, '')}</h3>
+            <span class="strip-price">{t.data.price}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="prices" id="prices">
+    <div class="container">
+      <h2>Every treatment, every price</h2>
+      <PriceList />
+      <p class="prices-note">{site.gstNote}</p>
+    </div>
+  </section>
+
+  <section class="safety">
+    <div class="container">
+      <h2>Why it is safe here</h2>
+      <ul>
+        {standards.map(item => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="prices" id="prices">
-    <div class="container">
-      <SectionHeading title="Every treatment, every price" subtitle="The Price List" />
-      <PriceList />
-      <p class="prices__note text-muted">{site.gstNote}</p>
-    </div>
-  </section>
-
-  <section class="section bg-surface">
-    <div class="container">
-      <SectionHeading title="Your first visit, step by step" subtitle="How it works" />
-      <ol class="steps">
-        {steps.map((step, i) => (
-          <li>
-            <span class="step-num">{i + 1}</span>
-            <h3>{step.title}</h3>
-            <p class="text-muted">{step.body}</p>
-          </li>
-        ))}
-      </ol>
-      <div class="view-all">
-        <a href="/first-visit" class="btn-outline">What to expect, in detail</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <SectionHeading title="Our signature treatments" subtitle="Treatments" />
-      <div class="treatments-grid">
-        {featuredTreatments.map((treatment) => (
-          <TreatmentCard
-            title={treatment.data.title}
-            category={treatment.data.category}
-            price={treatment.data.price}
-            duration={treatment.data.duration}
-            sessions={treatment.data.sessions}
-            description={treatment.data.description}
-            slug={treatment.id}
-            image={treatment.data.image}
-            medical={treatment.data.medical}
-          />
-        ))}
-      </div>
-      <div class="view-all">
-        <a href="/treatments" class="btn-outline">View all {allTreatments.length} treatments</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="standard bg-offset">
-    <div class="container">
-      <div class="standard-grid">
-        <div>
-          <SectionHeading title={`The ${site.name} standard`} subtitle="Why it is safe here" alignment="left" />
-          <p class="standard-lede">
-            Half of what we do leaves a mark on your face and the other half changes how your skin
-            behaves for months. We treat both that way — hygiene first, artistry second, and nothing
-            done in an afternoon that we can't stand behind in two years.
-          </p>
-          <a href="/artist" class="btn-outline">Meet Roshni, the artist</a>
-        </div>
-        <ul class="standard-list">
-          {standards.map((item, i) => (
-            <li>
-              <span class="standard-num">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p class="text-muted">{item.body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section class="closing">
-    <div class="container closing-inner">
-      <h2>Ready when you are.</h2>
-      <p class="text-muted">
-        The consultation is free and there is no obligation to book on the day. Bring photos of what
-        you like — and of what you don't — and a list of every medication you take.
-      </p>
-      <div class="closing-actions">
+    <div class="container">
+      <h2>Ready when you are</h2>
+      <p>Bring photos of what you like, and of what you don’t, and a list of every medicine you take.</p>
+      <div class="actions">
         <a href="/contact" class="btn-primary">{BOOK_LABEL}</a>
         {message.external && <a href={message.href} class="btn-secondary" target="_blank" rel="noopener">{message.label}</a>}
       </div>
@@ -196,279 +156,213 @@ const standards = [
 </Layout>
 
 <style>
-  .hero {
-    padding: clamp(2rem, 6vw, 5rem) 0 clamp(2rem, 5vw, 4rem);
-    background: radial-gradient(ellipse at top, var(--color-accent-light), transparent 60%);
+  section { padding: clamp(3.75rem, 7vw, 5.75rem) 0; }
+  p { margin: 0; }
+
+  h2 { font-size: clamp(2rem, 3.7vw, 3.1rem); margin: 0; }
+
+  h3 {
+    font-family: var(--font-body);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0;
+    margin: 0;
   }
 
-  .hero-grid {
+  ul, ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* ── Greeting ── */
+  .hero {
+    padding: 0;
+    background-color: var(--color-opening);
+  }
+
+  .hero-grid { display: grid; }
+
+  .hero-text {
     display: grid;
-    gap: 2rem;
-    align-items: center;
+    gap: 1rem;
+    padding: 1.6rem 0 2.5rem;
+  }
+
+  .hero-hello {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 2.7vw, 2.4rem);
+    line-height: 1.35;
+    color: var(--color-accent);
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(2.05rem, 4vw, 3.55rem);
+    line-height: 1.12;
+  }
+
+  .hero h1 span { display: block; }
+  .hero h1 i { font-style: normal; white-space: nowrap; }
+  .hero-lede { max-width: 31em; }
+
+  .hero-image {
+    order: -1;
+    width: min(330px, 100%);
+    height: 330px;
+    margin: 0.4rem auto 0;
+    border-radius: 165px 165px 0 0;
+    object-fit: cover;
+    object-position: 55% 10%;
   }
 
   @media (min-width: 900px) {
     .hero-grid {
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.08fr 1fr;
       gap: 4rem;
+      align-items: end;
+    }
+
+    .hero-text { gap: 1.5rem; padding: 3.25rem 0 4.75rem; }
+    .hero-lede { font-size: 1.25rem; }
+
+    .hero-image {
+      order: 0;
+      width: 100%;
+      height: 600px;
+      margin-top: 0.75rem;
+      border-radius: 200px 200px 0 0;
+      object-position: 55% 20%;
     }
   }
 
-  .eyebrow {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+  /* ── Four promises ── */
+  .promises { padding: 2.25rem 0 0; }
+
+  .promises ul {
+    display: grid;
+    gap: 1.1rem 1.9rem;
+    padding: 0 1.5rem;
+    margin: 0 auto;
+  }
+
+  .promises li {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    line-height: 1.35;
     color: var(--color-accent);
-    margin-bottom: 1rem;
+    text-wrap: balance;
   }
 
-  .hero h1 {
-    font-size: clamp(2.1rem, 5vw, 3.6rem);
-    line-height: 1.1;
-    font-weight: 400;
-    margin-bottom: 1.25rem;
+  @media (min-width: 600px) { .promises ul { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .promises ul { grid-template-columns: repeat(4, 1fr); } }
+
+  /* ── The visit ── */
+  .visit-grid {
+    display: grid;
+    gap: 2.1rem;
   }
 
-  .hero-lede {
-    font-size: 1.1rem;
-    color: var(--color-text-muted);
-    max-width: 34rem;
-    margin-bottom: 1.75rem;
+  .visit-lede { margin-top: 1.1rem; font-size: 1.25rem; max-width: 28em; color: var(--color-text-muted); }
+
+  .steps { counter-reset: step; }
+
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    padding-bottom: 1.9rem;
   }
 
-  .hero-actions {
+  .steps li:last-child { padding-bottom: 0; }
+
+  .steps li::before {
+    content: counter(step);
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    line-height: 1;
+    color: var(--color-accent);
+  }
+
+  .steps p { max-width: 54ch; color: var(--color-text-muted); }
+
+  @media (min-width: 900px) {
+    .visit-grid { grid-template-columns: 1fr 1.35fr; gap: 5rem; }
+  }
+
+  /* ── Signature treatments: a strip that scrolls sideways, lined up with the page's left edge ── */
+  .signature { padding-top: 0; }
+
+  .strip {
+    --edge: max(1.5rem, calc((100% - var(--max-width-wide)) / 2 + 1.5rem));
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 1.75rem;
+    gap: 1.25rem;
+    padding: 2.25rem var(--edge) 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 1.5rem;
   }
 
-  .hero-prices {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+  .strip li {
+    flex: 0 0 265px;
+    scroll-snap-align: center;
   }
 
-  .hero-prices a {
-    display: inline-flex;
-    gap: 0.5rem;
-    align-items: baseline;
-    padding: 0.45rem 0.9rem;
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-full);
-    background: var(--color-surface);
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
-  }
+  .strip a { display: block; color: var(--color-text); }
 
-  .hero-prices strong {
-    color: var(--color-text);
-    font-weight: 600;
-  }
-
-  .hero-prices__all {
-    color: var(--color-accent) !important;
-    border-style: dashed !important;
-  }
-
-  .hero-image {
-    aspect-ratio: 4 / 3;
+  .strip-picture {
+    height: 320px;
+    margin-bottom: 0.9rem;
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
+    background-color: var(--color-surface);
     overflow: hidden;
   }
 
-  /* On a phone the art is decoration; the promise and the buttons come first. */
-  @media (max-width: 899px) {
-    .hero-image { order: -1; aspect-ratio: 16 / 7; }
+  .strip-picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
-  .trust {
-    border-top: 1px solid var(--color-divider);
-    border-bottom: 1px solid var(--color-divider);
-    background: var(--color-surface);
-    padding: 1.25rem 0;
+  .strip a:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
   }
 
-  .trust-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 0.9rem 2rem;
-  }
-
-  @media (min-width: 700px) {
-    .trust-list { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (min-width: 1100px) {
-    .trust-list { grid-template-columns: repeat(4, 1fr); }
-  }
-
-  .trust-list li {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 0.6rem;
-    align-items: baseline;
-  }
-
-  .trust-mark {
-    color: var(--color-accent);
-    font-weight: 600;
-  }
-
-  .trust-en {
-    font-size: 0.92rem;
-    font-weight: 500;
-  }
-
-  .trust-hi {
-    grid-column: 2;
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
-  }
-
-  .prices__note {
-    text-align: center;
-    font-size: 0.85rem;
-    margin-top: 2.5rem;
-  }
-
-  .steps {
-    list-style: none;
-    padding: 0;
-    margin: 0 auto;
-    max-width: 980px;
-    display: grid;
-    gap: 1.5rem;
-    counter-reset: step;
-  }
-
-  @media (min-width: 700px) {
-    .steps { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (min-width: 1000px) {
-    .steps { grid-template-columns: repeat(4, 1fr); }
-  }
-
-  .steps li {
-    padding: 1.5rem;
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-md);
-    background: var(--color-bg);
-  }
-
-  .step-num {
-    display: inline-grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    background: var(--color-accent);
-    color: white;
-    font-weight: 600;
-    font-size: 0.9rem;
-    margin-bottom: 0.9rem;
-  }
-
-  .steps h3 {
-    font-size: 1.25rem;
-    margin-bottom: 0.4rem;
-  }
-
-  .steps p {
-    margin: 0;
-    font-size: 0.92rem;
-  }
-
-  .view-all {
-    text-align: center;
-    margin-top: 2.5rem;
-  }
-
-  .standard {
-    padding: clamp(3rem, 6vw, 5rem) 0;
-  }
-
-  .standard-grid {
-    display: grid;
-    gap: 2.5rem;
-    align-items: start;
-  }
+  .strip-price { font-weight: 600; color: var(--color-accent); }
 
   @media (min-width: 900px) {
-    .standard-grid {
-      grid-template-columns: 1fr 1.2fr;
-      gap: 5rem;
-    }
+    .strip li { flex-basis: 330px; }
+    .strip-picture { height: 410px; }
   }
 
-  .standard-lede {
-    color: var(--color-text-muted);
-    margin-bottom: 1.5rem;
+  /* ── Prices ── */
+  .prices { background-color: var(--color-surface-offset); }
+  .prices h2 { margin-bottom: 2.75rem; }
+  .prices-note { margin-top: 1.6rem; color: var(--color-text-muted); }
+
+  /* ── Safety and closing share one ground ── */
+  .safety, .closing { background-color: var(--color-opening); }
+
+  .safety ul {
+    display: grid;
+    gap: 1.5rem 2.75rem;
+    margin-top: 2.4rem;
   }
 
-  .standard-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
+  .safety li p { margin-top: 0.4rem; }
 
-  .standard-list li {
-    display: flex;
-    gap: 1.25rem;
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--color-divider);
-  }
+  @media (min-width: 900px) { .safety ul { grid-template-columns: repeat(3, 1fr); } }
 
-  .standard-list li:last-child { border-bottom: 0; }
-
-  .standard-num {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    color: var(--color-accent);
-    line-height: 1;
-  }
-
-  .standard-list h3 {
-    font-size: 1.2rem;
-    margin-bottom: 0.3rem;
-  }
-
-  .standard-list p {
-    margin: 0;
-    font-size: 0.92rem;
-  }
-
-  .closing {
-    padding: clamp(3rem, 8vw, 6rem) 0;
-    text-align: center;
-  }
-
-  .closing-inner {
-    max-width: 40rem;
-  }
-
-  .closing h2 {
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    margin-bottom: 1rem;
-  }
-
-  .closing p {
-    margin-bottom: 1.75rem;
-  }
-
-  .closing-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-  }
+  .closing { padding-top: 0; }
+  .closing p { margin: 1.25rem 0; max-width: 48ch; font-size: 1.25rem; }
 </style>

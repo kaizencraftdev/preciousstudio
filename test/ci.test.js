@@ -116,6 +116,65 @@ it('scrub-engine.js exists in public and dist', () => {
   assert(fs.existsSync(path.join(distDir, 'world/scrub-engine.js')), 'dist/world/scrub-engine.js missing');
 });
 
+console.log('\n--- 3a. One Purple Theme, English Only (docs/specs/P12-purple-redesign.md) ---');
+const builtFiles = (dir, ext) => fs.readdirSync(dir, { recursive: true })
+  .filter(f => ext.test(f)).map(f => path.join(dir, f));
+
+it('no built page carries Hindi text or a dark theme', () => {
+  for (const file of builtFiles(distDir, /\.(html|css|js|txt|json)$/)) {
+    const text = fs.readFileSync(file, 'utf8');
+    const name = path.relative(distDir, file);
+    assert(!/\p{Script=Devanagari}/u.test(text), `${name} contains Devanagari text`);
+    assert(!/data-theme|theme-toggle/.test(text), `${name} still mentions a theme switch`);
+  }
+});
+
+it('every page has the phone menu, with the same links as the wide menu', () => {
+  for (const page of expectedPages.filter(p => p.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(distDir, page), 'utf8');
+    const links = (label) => {
+      const nav = html.match(new RegExp(`<nav[^>]*aria-label="${label}"[^>]*>(.*?)</nav>`, 's'));
+      assert(nav, `${page}: the "${label}" navigation is missing`);
+      return [...nav[1].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    };
+    assert(/<details class="phone-menu"/.test(html), `${page}: phone menu missing`);
+    assert(links('Menu').length > 0, `${page}: phone menu is empty`);
+    assert.deepStrictEqual(links('Menu'), links('Main'), `${page}: the two menus differ`);
+  }
+});
+
+it('every text, button and family colour reaches 4.5:1 on every ground', () => {
+  const css = fs.readFileSync(path.resolve('src/styles/global.css'), 'utf8');
+  const token = (name) => {
+    const m = css.match(new RegExp(`--color-${name}:\\s*(#[0-9a-f]{6});`, 'i'));
+    assert(m, `--color-${name} is missing from global.css`);
+    return m[1];
+  };
+  const luminance = (hex) => {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a, b) => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const families = [...fs.readFileSync(path.resolve('src/data/categories.ts'), 'utf8')
+    .matchAll(/accent: '(#[0-9a-f]{6})'/gi)].map(m => m[1]);
+  assert.strictEqual(families.length, 4, `expected 4 family colours, found ${families.length}`);
+  const inks = ['text', 'text-muted', 'text-faint', 'accent', 'accent-hover', 'accent-dark'].map(token);
+  const grounds = ['bg', 'surface', 'surface-offset', 'opening', 'accent-light'].map(token);
+  for (const ink of [...inks, ...families]) {
+    for (const ground of grounds) {
+      const ratio = contrast(ink, ground);
+      assert(ratio >= 4.5, `${ink} on ${ground} is ${ratio.toFixed(2)}:1`);
+    }
+  }
+  for (const button of ['accent', 'accent-hover'].map(token)) {
+    assert(contrast('#ffffff', button) >= 4.5, `white on ${button} is too faint`);
+  }
+});
+
 console.log('\n--- 3b. Search & Agent Readiness (docs/specs/P6-discoverability.md) ---');
 const ldBlocks = (html) =>
   [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]));
