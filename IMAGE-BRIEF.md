@@ -52,7 +52,7 @@ pampered; people are being treated, precisely.
 | # | Filename | Prompt (append to house style) |
 |---|---|---|
 | 1 | `microblading-2.jpg` | Extreme close-up of an Indian woman's eyebrow being shaped by a gloved artist holding a fine microblading tool. Focus on the brow and the tool tip. Her eye is closed. Warm skin tone, bright daylight. |
-| 2 | `lip-blush-2.jpg` | Close-up of an Indian woman's lower face, lips relaxed and softly tinted a natural rose. Gloved hand just entering frame with a fine PMU tool. Bright even light, shallow focus on the lips. |
+| 2 | `lip-blush-2.jpg` | Close-up of an Indian woman's lower face, lips relaxed and softly tinted a natural rose. Gloved hand just entering frame with a fine PMU tool. Bright even light, shallow focus on the lips. Framed from the nose down: her eyes, forehead and hair are not in frame. The fine tool tip rests at the edge of her lower lip. |
 | 3 | `microneedling-2.jpg` | An Indian woman in a treatment chair, eyes closed, while a gloved practitioner passes a microneedling pen across her cheek. Bright daylight, white drape. |
 | 5 | `glass-skin-2.jpg` | An Indian woman seated upright in a white treatment chair, hair tied back, eyes open and composed, while a gloved practitioner lays a clear hydrating layer across her cheek with a small flat brush. Her skin is evenly hydrated and reflects the light in one continuous sheen. Bright and precise. |
 | 7 | `japanese-glow-2.jpg` | Close-up of a gloved hand sweeping a clear solution across an Indian woman's cheek with a square of sterile gauze. She is seated upright, hair tied back, eyes closed, composed. A small brushed-steel dish at the edge of the frame. No product bottle visible. |

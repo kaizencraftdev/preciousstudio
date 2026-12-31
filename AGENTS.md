@@ -120,10 +120,10 @@ for category ids, labels, copy and colour.
   showed a spa and were removed on 12 Oct (`docs/specs/P10-no-spa.md`). A treatment gets
   a new one once it has been generated from `IMAGE-BRIEF.md` and looked at: bright,
   precise, white and steel, gloved hands at work; no plants, towels, candles or beds,
-  and never the practitioner's face. Seven have one; lip blush, skin whitening, aura
-  whitening and vitiligo are still to come. A treatment without a picture draws its
-  family's SVG motif (`TreatmentArt.astro`, tinted from `--cat`), as PPET does, and as
-  the homepage and About page do until there is a photograph of the real room. Files
+  and never the practitioner's face. Eleven have one. A treatment without a picture
+  draws its family's SVG motif (`TreatmentArt.astro`, tinted from `--cat`): PPET does,
+  because what it is is not known yet, and so do the homepage and About page until
+  there is a photograph of the real room. Files
   are `public/images/<slug>-2.jpg` (1024x1024) with `image:` set in the treatment's
   file; `/images/*` is cached for a year, so a replaced picture takes a new name and
   `<slug>.jpg` is not used again. Where each picture came from is recorded in

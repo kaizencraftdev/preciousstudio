@@ -49,10 +49,11 @@ before-and-after and no change of skin tone (site rule 2). Hands and tools drawn
 be pampered. A picture that fails is generated again, three tries at most; a treatment whose picture still fails
 keeps its motif.
 
-## Where it stands (13 Oct 2026, afternoon)
+## Where it stands (13 Oct 2026, evening)
 
-Nine pictures were generated before the generator's quota ran out (`gemini-3.1-flash-image`, about nine
-pictures in five hours).
+All eleven are in. Nine pictures were generated in the afternoon before the generator's quota ran out
+(`gemini-3.1-flash-image`, about nine pictures in five hours); seven of them went in then (pull request 12).
+Six more were generated in the evening, after the quota reset, for the last four treatments.
 
 | Treatment | Picture | Note |
 |---|---|---|
@@ -63,11 +64,13 @@ pictures in five hours).
 | Dark Under-Eye | in | as generated |
 | Laser Hair Removal | in | as generated |
 | Mole Removal | in | the generator drew a real maker's name on the dermatoscope; painted out |
-| Lip Blushing | **not yet** | the one generated shows a headband; to generate again |
-| Skin Whitening, Aura Whitening, Vitiligo | **not yet** | not generated: quota |
+| Lip Blushing | in | the afternoon's showed a headband; the evening's second version is used, with the letters the generator drew on the tool painted out and green through a window made grey |
+| Skin Whitening | in | a skin assessment under a lamp; cropped: the practitioner's face was in frame |
+| Aura Whitening | in | as generated |
+| Vitiligo | in | a blue sterile wrap on the tray made white |
 | PPET | motif | by decision |
 
-The four without a picture draw their family's motif meanwhile.
+Only PPET draws its family's motif.
 
 ## What was seen (13 Oct 2026)
 
@@ -80,7 +83,10 @@ Headless Chrome on the dev server; pictures in `docs/reviews/shots/2026-10-13-cl
 | Japanese Glow page | 1280 px, dark | the picture sits in the hero frame |
 | Microblading page, built | — | the social picture and the `Service` data name `/images/microblading-2.jpg` |
 
-Not checked: a real phone, and the four treatments still to generate.
+In the evening, with the last four in: all eleven cards on `/treatments` show a picture and PPET its motif
+(1280 px, light); the Lip Blushing, Skin Whitening and Vitiligo pages show theirs within 375 px.
+
+Not checked: a real phone.
 
 ## Gates
 

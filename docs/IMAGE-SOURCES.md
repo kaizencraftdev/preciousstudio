@@ -17,6 +17,10 @@ whose licence has not been read.
 | `under-eye-2.jpg` | The skin under an eye, stretched and examined under a light | Generated with Gemini through the Antigravity CLI from row 8 of `IMAGE-BRIEF.md`; as generated | 13 Oct 2026 |
 | `laser-hair-removal-2.jpg` | A laser handpiece on a forearm; no face | Generated with Gemini through the Antigravity CLI from row 9 of `IMAGE-BRIEF.md`; as generated | 13 Oct 2026 |
 | `mole-removal-2.jpg` | A dermatoscope held over a mole on a forearm; no face | Generated with Gemini through the Antigravity CLI from row 10 of `IMAGE-BRIEF.md`; a maker's name the generator drew on the device painted out | 13 Oct 2026 |
+| `lip-blush-2.jpg` | A fine tool at the edge of a client's lower lip; lower face only | Generated with Gemini through the Antigravity CLI from row 2 of `IMAGE-BRIEF.md`; the letters the generator drew on the tool painted out, and green through a window made grey | 13 Oct 2026 |
+| `skin-whitening-2.jpg` | A client's skin being looked at through a lit magnifying lamp; nothing applied | Generated with Gemini through the Antigravity CLI from row 11 of `IMAGE-BRIEF.md`; cropped so that the practitioner's face is out of frame | 13 Oct 2026 |
+| `aura-whitening-2.jpg` | A drop of clear serum from a glass pipette at a client's cheekbone | Generated with Gemini through the Antigravity CLI from row 12 of `IMAGE-BRIEF.md`; as generated | 13 Oct 2026 |
+| `vitiligo-2.jpg` | Gloved hands holding a client's hand that has vitiligo, as at a consultation; no face | Generated with Gemini through the Antigravity CLI from row 13 of `IMAGE-BRIEF.md`; a blue sterile wrap on the tray made white | 13 Oct 2026 |
 | `/world/stills/*.jpg` (six, outside this folder) | A flat frame tinted to each scene of the `/studio` flight; nothing pictured | Drawn by a script; placeholders until the flight is rendered (`world/HANDOFF.md`) | 12 Oct 2026 |
 
 ## Pictures removed on 12 Oct 2026
@@ -34,10 +38,9 @@ What follows from "generated":
   made them. No real client appears in any of them.
 - **They illustrate a treatment. They are not Roshni's results** and are never captioned as such. The footer
   says so on every page. No picture shows a before and an after, or a change of skin tone (site rule 2).
-- Seven treatments have a picture again (13 Oct 2026, `docs/specs/P11-clinical-pictures.md`): generated new to
-  the clinical brief, each looked at before it went in, and none taken from the removed set. Lip blush, skin
-  whitening, aura whitening and vitiligo draw their family's motif until their pictures are generated — the
-  generator's quota ran out after nine pictures. `PPET Treatment` keeps its motif: what it is, is not known.
+- Eleven treatments have a picture again (13 Oct 2026, `docs/specs/P11-clinical-pictures.md`): generated new to
+  the clinical brief, each looked at before it went in, and none taken from the removed set. `PPET Treatment`
+  keeps its family's motif: what it is, is not known.
 - **The practitioner's face is in none of them.** One artist works here and her own portrait is on the site; a
   generated face at work would read as hers.
 - The homepage and the About page draw the motif. A photograph of the real room, when there is one, goes there
