@@ -16,18 +16,20 @@ const groups = categories
       .sort((a, b) => a.data.order - b.data.order),
   }))
   .filter(g => g.items.length > 0);
+
+// Sentence case, as every heading is (docs/specs/P12-purple-redesign.md §5); the label itself stays in categories.ts.
+const heading = (label: string) => label.charAt(0) + label.slice(1).toLowerCase().replace('&', 'and');
 ---
 
 <div class="price-list">
   {groups.map(({ category, items }) => (
     <div class="price-group" data-cat={category.id}>
-      <h3 class="price-group__title">{category.label}</h3>
+      <h3 class="price-group__title">{heading(category.label)}</h3>
       <ul class="price-group__items">
         {items.map(t => (
           <li>
             <a href={`/treatments/${t.id}`} class="price-row">
-              <span class="price-row__name">{t.data.title}</span>
-              <span class="price-row__leader" aria-hidden="true"></span>
+              <span class="price-row__name">{t.data.title.replace(/\s*\(.*\)$/, '')}</span>
               <span class="price-row__price">
                 {t.data.price}
                 {t.data.priceNote && <small>{t.data.priceNote.replace(/\.$/, '').toLowerCase()}</small>}
@@ -43,27 +45,30 @@ const groups = categories
 <style>
   .price-list {
     display: grid;
-    gap: 2.5rem 4rem;
-    max-width: 980px;
-    margin: 0 auto;
+    gap: 1.25rem;
+    align-items: start;
   }
 
   @media (min-width: 800px) {
     .price-list {
       grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
     }
   }
 
+  .price-group {
+    padding: 1.4rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  @media (min-width: 800px) {
+    .price-group { padding: 1.75rem 2rem; }
+  }
+
   .price-group__title {
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--cat);
-    padding-bottom: 0.75rem;
-    margin-bottom: 0.5rem;
-    border-bottom: 1px solid var(--color-divider);
+    font-size: 1.7rem;
+    margin-bottom: 0.6rem;
   }
 
   .price-group__items {
@@ -74,41 +79,28 @@ const groups = categories
 
   .price-row {
     display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding: 0.7rem 0;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.625rem 0;
     color: var(--color-text);
   }
 
-  .price-row__name {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    line-height: 1.25;
-    transition: color 0.2s ease;
-  }
-
   .price-row:hover .price-row__name {
-    color: var(--cat);
-  }
-
-  .price-row__leader {
-    flex: 1;
-    min-width: 1.5rem;
-    border-bottom: 1px dotted var(--color-text-faint);
-    transform: translateY(-0.3em);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
   }
 
   .price-row__price {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    font-weight: 500;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
   .price-row__price small {
-    font-size: 0.72rem;
+    display: block;
+    white-space: nowrap;
+    font-size: 0.8125rem;
     font-weight: 400;
     color: var(--color-text-muted);
   }
